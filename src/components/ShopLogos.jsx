@@ -18,9 +18,10 @@ export default function ShopLogos() {
                 src={shop.logo}
                 alt={shop.name}
                 className="shop-chip-logo"
-                width="26"
-                height="26"
-                loading="lazy"
+                width="24"
+                height="24"
+                loading="eager"
+                decoding="async"
               />
               <span className="shop-chip-name">{shop.name}</span>
             </div>

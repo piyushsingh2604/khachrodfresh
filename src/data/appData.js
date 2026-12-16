@@ -11,37 +11,37 @@ export const APP_SCREENS = [
     id: 'home',
     label: 'Home',
     caption: 'Local Khachrod Shops',
-    src: './app-screenshots/home.png',
+    src: './app-screenshots/home.webp',
   },
   {
     id: 'shop',
     label: 'Shop',
     caption: 'Raj Super Market',
-    src: './app-screenshots/shop.png',
+    src: './app-screenshots/shop.webp',
   },
   {
     id: 'products',
     label: 'Browse',
     caption: 'Groceries & Masala',
-    src: './app-screenshots/products.png',
+    src: './app-screenshots/products.webp',
   },
   {
     id: 'detail',
     label: 'Item',
     caption: 'Product Details',
-    src: './app-screenshots/product-detail.png',
+    src: './app-screenshots/product-detail.webp',
   },
   {
     id: 'cart',
     label: 'Cart',
     caption: 'Wallet, Online & COD',
-    src: './app-screenshots/cart.png',
+    src: './app-screenshots/cart.webp',
   },
   {
     id: 'pickup',
     label: 'Pickup',
     caption: 'Pickup & Drop Service',
-    src: './app-screenshots/pickup-drop.png',
+    src: './app-screenshots/pickup-drop.webp',
   },
 ];
 
@@ -49,42 +49,42 @@ export const GENUINE_SHOPS = [
   {
     name: 'Raj Super Market',
     category: 'New Bus Stand',
-    logo: './shop-logos/raj-super-market.png',
+    logo: './shop-logos/raj-super-market.webp',
   },
   {
     name: 'Vyas Bakery',
     category: 'Mini. Cart ₹50',
-    logo: './shop-logos/vyas-bakery.png',
+    logo: './shop-logos/vyas-bakery.webp',
   },
   {
     name: 'Dakshinlok',
     category: 'Restaurant & Cafe',
-    logo: './shop-logos/dakshinlok.png',
+    logo: './shop-logos/dakshinlok.webp',
   },
   {
     name: 'Mr. Chatore',
     category: 'Fast Food',
-    logo: './shop-logos/mr-chatore.png',
+    logo: './shop-logos/mr-chatore.webp',
   },
   {
     name: 'Chhogala',
     category: 'Order Now',
-    logo: './shop-logos/chhogala.png',
+    logo: './shop-logos/chhogala.webp',
   },
   {
     name: 'Om Chat Center',
     category: 'Mini. Cart ₹49',
-    logo: './shop-logos/om-chat-center.png',
+    logo: './shop-logos/om-chat-center.webp',
   },
 ];
 
 export const PRODUCT_STICKERS = [
-  { name: 'Vegetables', src: './products/vegetables.png', pos: 'sticker-tl' },
-  { name: 'Dairy', src: './products/dairy.png', pos: 'sticker-tr' },
-  { name: 'Bread', src: './products/bread.png', pos: 'sticker-ml' },
-  { name: 'Soft Drink', src: './products/soft_drink.png', pos: 'sticker-mr' },
-  { name: 'Fruits', src: './products/watermelon.png', pos: 'sticker-bl' },
-  { name: 'Noodles', src: './products/noodles.png', pos: 'sticker-br' },
+  { name: 'Vegetables', src: './products/vegetables.webp', pos: 'sticker-tl' },
+  { name: 'Dairy', src: './products/dairy.webp', pos: 'sticker-tr' },
+  { name: 'Bread', src: './products/bread.webp', pos: 'sticker-ml' },
+  { name: 'Soft Drink', src: './products/soft_drink.webp', pos: 'sticker-mr' },
+  { name: 'Fruits', src: './products/watermelon.webp', pos: 'sticker-bl' },
+  { name: 'Noodles', src: './products/noodles.webp', pos: 'sticker-br' },
 ];
 
 export const DELIVERY_STEPS = [

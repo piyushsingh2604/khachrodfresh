@@ -17,7 +17,7 @@ export default function Header({ compact = false }) {
     <header className={`site-header ${compact ? 'site-header--compact' : ''}`}>
       <Link to="/" className="brand-link" onClick={() => setMenuOpen(false)}>
         <img
-          src="./images/fresh-logo.png"
+          src="./images/fresh-logo.webp"
           alt="Khachrod Fresh Logo"
           className="brand-logo"
           width="32"

@@ -4,6 +4,12 @@ import { APP_SCREENS, PRODUCT_STICKERS } from '../data/appData';
 export default function PhoneMockup() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [preloadRest, setPreloadRest] = useState(false);
+
+  useEffect(() => {
+    const warmTimer = setTimeout(() => setPreloadRest(true), 250);
+    return () => clearTimeout(warmTimer);
+  }, []);
 
   useEffect(() => {
     if (isPaused) return undefined;
@@ -30,7 +36,14 @@ export default function PhoneMockup() {
           className={`product-sticker ${sticker.pos}`}
           aria-hidden="true"
         >
-          <img src={sticker.src} alt="" width="44" height="44" loading="lazy" />
+          <img
+            src={sticker.src}
+            alt=""
+            width="44"
+            height="44"
+            loading="eager"
+            decoding="async"
+          />
         </div>
       ))}
 
@@ -47,15 +60,20 @@ export default function PhoneMockup() {
 
           <div className="phone-screen">
             <div className="phone-punch-hole" aria-hidden="true" />
-            {APP_SCREENS.map((screen, idx) => (
-              <img
-                key={screen.id}
-                src={screen.src}
-                alt={`Khachrod Fresh ${screen.caption} screen`}
-                className={`phone-screenshot ${idx === activeIndex ? 'is-visible' : ''}`}
-                loading={idx === 0 ? 'eager' : 'lazy'}
-              />
-            ))}
+            {APP_SCREENS.map((screen, idx) => {
+              if (idx !== 0 && !preloadRest && idx !== activeIndex) return null;
+              return (
+                <img
+                  key={screen.id}
+                  src={screen.src}
+                  alt={`Khachrod Fresh ${screen.caption} screen`}
+                  className={`phone-screenshot ${idx === activeIndex ? 'is-visible' : ''}`}
+                  loading="eager"
+                  decoding={idx === 0 ? 'sync' : 'async'}
+                  fetchPriority={idx === 0 ? 'high' : 'low'}
+                />
+              );
+            })}
             <div className="phone-glare" aria-hidden="true" />
           </div>
         </div>
