@@ -93,9 +93,9 @@ export default function Home() {
         </section>
 
         <section className="mobile-only-flow">
+          <DownloadButton />
           <DeliveryAnimation />
           <ShopLogos />
-          <DownloadButton />
         </section>
       </main>
 
