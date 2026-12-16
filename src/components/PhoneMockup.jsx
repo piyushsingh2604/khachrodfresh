@@ -9,7 +9,7 @@ export default function PhoneMockup() {
     if (isPaused) return undefined;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % APP_SCREENS.length);
-    }, 3400);
+    }, 3200);
     return () => clearInterval(timer);
   }, [isPaused]);
 
@@ -21,6 +21,7 @@ export default function PhoneMockup() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
+      <div className="phone-aurora-ring" aria-hidden="true" />
       <div className="phone-ambient-glow" aria-hidden="true" />
 
       {PRODUCT_STICKERS.map((sticker) => (
@@ -34,7 +35,12 @@ export default function PhoneMockup() {
       ))}
 
       <div className="phone-3d-wrapper">
-        <div className="phone-frame" role="region" aria-label="Khachrod Fresh App Preview">
+        <div
+          className="phone-frame"
+          role="region"
+          aria-label="Khachrod Fresh App Preview"
+          onClick={() => setActiveIndex((prev) => (prev + 1) % APP_SCREENS.length)}
+        >
           <div className="phone-side-btn phone-btn-vol-up" aria-hidden="true" />
           <div className="phone-side-btn phone-btn-vol-down" aria-hidden="true" />
           <div className="phone-side-btn phone-btn-power" aria-hidden="true" />
