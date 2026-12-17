@@ -4,6 +4,7 @@ import DownloadButton from '../components/DownloadButton';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 import PhoneMockup from '../components/PhoneMockup';
+import PlayStorePopup from '../components/PlayStorePopup';
 import ShopLogos from '../components/ShopLogos';
 import { REAL_FEATURES, SUPPORT_PHONE } from '../data/appData';
 
@@ -22,32 +23,18 @@ export default function Home() {
 
       <main className="landing-main">
         <section className="hero-copy-col">
-          <div className="hero-badge">
-            <span className="badge-pulse" aria-hidden="true" />
-            <span>Khachrod &amp; Nearby Villages · Bilingual Hindi &amp; English</span>
-          </div>
-
-          <h1 className="hero-title">
-            Khachrod’s Local Shops,{' '}
-            <span className="hero-title-accent">Delivered to Your Door.</span>
-          </h1>
-          <p className="hero-subtitle">
-            Browse real local shops, track your rider live on the map, book Pickup &amp; Drop, or Order By Call.
-          </p>
-
-          <div className="feature-pills" aria-label="Verified app features">
-            <span className="feature-pill">
-              <Zap size={11} aria-hidden="true" /> SuperFast 30m
-            </span>
-            <span className="feature-pill">
-              <Truck size={11} aria-hidden="true" /> Pickup &amp; Drop
-            </span>
-            <span className="feature-pill">
-              <Wallet size={11} aria-hidden="true" /> Wallet &amp; Cashback
-            </span>
-            <span className="feature-pill">
-              <PhoneCall size={11} aria-hidden="true" /> Order By Call
-            </span>
+          <div className="hero-poster-wrap">
+            <h1 className="sr-only">
+              Khachrod Fresh — खाचरोद तहसील का अपना होम डिलीवरी ऐप
+            </h1>
+            <img
+              src="./images/hero-poster.png"
+              alt="Khachrod Fresh — खाचरोद तहसील का अपना होम डिलीवरी ऐप"
+              className="hero-poster-img"
+              width="1086"
+              height="362"
+              fetchPriority="high"
+            />
           </div>
 
           <div className="desktop-only-flow">
@@ -100,6 +87,7 @@ export default function Home() {
       </main>
 
       <Footer compact />
+      <PlayStorePopup />
     </div>
   );
 }
