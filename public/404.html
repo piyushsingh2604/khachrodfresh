@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open in Khachrod Fresh</title>
+    <meta name="theme-color" content="#6D28D9" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #f5f3ff 0%, #ede9fe 50%, #ffffff 100%);
+        padding: 20px;
+        color: #1f2937;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 32px 24px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(109, 40, 217, 0.14);
+        border: 1px solid #ede9fe;
+      }
+      .logo {
+        width: 84px;
+        height: 84px;
+        border-radius: 20px;
+        object-fit: contain;
+        margin: 0 auto 16px;
+        display: block;
+        background: #f5f3ff;
+        padding: 8px;
+        border: 1px solid #ede9fe;
+      }
+      .badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: #f3e8ff;
+        color: #6d28d9;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 800;
+        color: #1f2937;
+        margin-bottom: 8px;
+      }
+      p {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #6b7280;
+        margin-bottom: 24px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.15s ease, opacity 0.15s ease;
+        margin-bottom: 10px;
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #9300f5, #7c3aed, #5b14b8);
+        color: #ffffff;
+        box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+      }
+      .btn-secondary {
+        background: #f5f3ff;
+        color: #5b21b6;
+        border: 1px solid #ddd6fe;
+      }
+      .btn-link {
+        display: inline-block;
+        margin-top: 8px;
+        color: #6b7280;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .btn-link:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img
+        class="logo"
+        src="/images/fresh-logo.webp"
+        alt="Khachrod Fresh"
+        onerror="this.style.display='none'"
+      />
+      <span class="badge" id="badge">Khachrod Fresh</span>
+      <h1 id="title">Opening in App…</h1>
+      <p id="subtitle">
+        Tap the button below to view this link inside the Khachrod Fresh app, or
+        download it from Google Play.
+      </p>
+      <a class="btn btn-primary" id="openAppBtn" href="#">Open in App</a>
+      <a
+        class="btn btn-secondary"
+        id="playBtn"
+        href="https://play.google.com/store/apps/details?id=com.khachrodfresh.khachrod_fresh"
+      >
+        Get it on Google Play
+      </a>
+      <a class="btn-link" href="/">Visit khachrodfresh.com</a>
+    </main>
+
+    <script>
+      (function () {
+        var PKG = 'com.khachrodfresh.khachrod_fresh';
+        var PLAY_URL =
+          'https://play.google.com/store/apps/details?id=' + PKG;
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+        var isItemLink = path.indexOf('/item/') === 0 || path === '/item';
+
+        if (!isItemLink) {
+          // Unknown web path -> redirect cleanly to website homepage.
+          window.location.replace('/');
+          return;
+        }
+
+        var isApnaKhachrod = path.indexOf('/item/ak_') === 0;
+        var badgeEl = document.getElementById('badge');
+        var titleEl = document.getElementById('title');
+        var subtitleEl = document.getElementById('subtitle');
+        var openAppBtn = document.getElementById('openAppBtn');
+
+        if (isApnaKhachrod) {
+          badgeEl.textContent = 'Apna Khachrod';
+          titleEl.textContent = 'View Business Profile';
+          subtitleEl.textContent =
+            'Open this business directly in the Apna Khachrod section of the Khachrod Fresh app.';
+        } else if (path.indexOf('/item/s_') === 0) {
+          badgeEl.textContent = 'Khachrod Fresh Shop';
+          titleEl.textContent = 'View Shop in App';
+          subtitleEl.textContent =
+            'Open this shop directly in the Khachrod Fresh app to browse products and order.';
+        } else {
+          badgeEl.textContent = 'Khachrod Fresh';
+          titleEl.textContent = 'View Product in App';
+          subtitleEl.textContent =
+            'Open this item directly in the Khachrod Fresh app to check price and order.';
+        }
+
+        var cleanPath = path.replace(/^\/+/, '');
+        var intentUrl =
+          'intent://' +
+          window.location.host +
+          '/' +
+          cleanPath +
+          search +
+          hash +
+          '#Intent;scheme=https;package=' +
+          PKG +
+          ';S.browser_fallback_url=' +
+          encodeURIComponent(PLAY_URL) +
+          ';end';
+
+        var isAndroid = /android/i.test(navigator.userAgent || '');
+        openAppBtn.href = isAndroid ? intentUrl : PLAY_URL;
+
+        // Auto-attempt opening the app on Android phones once.
+        if (isAndroid) {
+          setTimeout(function () {
+            window.location.href = intentUrl;
+          }, 200);
+        }
+      })();
+    </script>
+  </body>
+</html>

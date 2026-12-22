@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.khachrodfresh.khachrod_fresh",
+      "sha256_cert_fingerprints": [
+        "CB:60:B6:BB:39:E9:49:BE:37:85:0C:1D:B3:88:4A:E3:B9:75:92:7C:A4:FD:B1:5D:3E:18:FC:66:FB:7F:7C:92",
+        "21:DB:DE:65:7D:42:D4:C1:E4:69:44:05:43:0B:76:78:AA:86:AA:F3:DB:8D:21:A5:3D:F2:B4:2E:85:64:C4:70"
+      ]
+    }
+  }
+]
